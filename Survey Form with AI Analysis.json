@@ -1,0 +1,454 @@
+{
+  "name": "Survey Form with AI Analysis",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Remote Work Experience Survey",
+        "formDescription": "Please answer 5 short questions about your remote work experience.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "How would you rate your overall remote work experience (1-10)?",
+              "fieldType": "number",
+              "fieldName": "q1_overall_rating",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "How would you rate your productivity when working remotely?",
+              "fieldType": "dropdown",
+              "fieldName": "q2_productivity",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Much higher"
+                  },
+                  {
+                    "option": "Higher"
+                  },
+                  {
+                    "option": "Same"
+                  },
+                  {
+                    "option": "Lower"
+                  },
+                  {
+                    "option": "Much lower"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "What is the biggest benefit of remote work for you?",
+              "fieldType": "textarea",
+              "fieldName": "q3_biggest_benefit",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "What is the biggest challenge of remote work for you?",
+              "fieldType": "textarea",
+              "fieldName": "q4_biggest_challenge",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "What would improve your remote work experience?",
+              "fieldType": "textarea",
+              "fieldName": "q5_improvement_ideas",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {
+          "buttonLabel": "Submit",
+          "path": "remote-work-survey"
+        }
+      },
+      "id": "acdca5d7-a58d-4fc6-b4ac-66fdff6e940b",
+      "name": "Remote Work Survey",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.8,
+      "position": [
+        0,
+        112
+      ],
+      "webhookId": "02699cd4-08d3-49d0-8293-e29879b7d838"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1",
+              "name": "Submitted At",
+              "value": "={{ $json.submittedAt }}",
+              "type": "string"
+            },
+            {
+              "id": "a2",
+              "name": "Overall Rating",
+              "value": "={{ $json.q1_overall_rating }}",
+              "type": "number"
+            },
+            {
+              "id": "a3",
+              "name": "Productivity",
+              "value": "={{ $json.q2_productivity }}",
+              "type": "string"
+            },
+            {
+              "id": "a4",
+              "name": "Biggest Benefit",
+              "value": "={{ $json.q3_biggest_benefit }}",
+              "type": "string"
+            },
+            {
+              "id": "a5",
+              "name": "Biggest Challenge",
+              "value": "={{ $json.q4_biggest_challenge }}",
+              "type": "string"
+            },
+            {
+              "id": "a6",
+              "name": "Improvement Ideas",
+              "value": "={{ $json.q5_improvement_ideas }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "2e5fff97-7bee-49ef-b87e-73d12de7fc94",
+      "name": "Prepare Row",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        272,
+        224
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "14SIhIyKkTlbW6f7SK4ogcNzxnX95dLKrCd6Dzenf558",
+          "mode": "list",
+          "cachedResultName": "უსათაურო ელცხრილი",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/14SIhIyKkTlbW6f7SK4ogcNzxnX95dLKrCd6Dzenf558/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Responses"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "schema": []
+        },
+        "options": {}
+      },
+      "id": "1cc8500e-56ed-4f6e-bf66-a0f9721d5803",
+      "name": "Save Submission",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        496,
+        224
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "gyLbfqCsuEOVdgSE",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "14SIhIyKkTlbW6f7SK4ogcNzxnX95dLKrCd6Dzenf558",
+          "mode": "list",
+          "cachedResultName": "უსათაურო ელცხრილი",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/14SIhIyKkTlbW6f7SK4ogcNzxnX95dLKrCd6Dzenf558/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Responses"
+        },
+        "options": {}
+      },
+      "id": "b3639bd6-178f-4efb-a20b-4cc64496cf42",
+      "name": "Get All Responses",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        752,
+        112
+      ],
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "gyLbfqCsuEOVdgSE",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const rows = $input.all().map(i => i.json).filter(r => Object.keys(r).length > 0);\nconst lines = rows.map((r, i) =>\n  'Response ' + (i + 1) + ' (' + (r['Submitted At'] || 'n/a') + '): ' +\n  'Overall rating: ' + r['Overall Rating'] + '/10; ' +\n  'Productivity: ' + r['Productivity'] + '; ' +\n  'Biggest benefit: ' + r['Biggest Benefit'] + '; ' +\n  'Biggest challenge: ' + r['Biggest Challenge'] + '; ' +\n  'Improvement ideas: ' + r['Improvement Ideas']\n);\nconst ratings = rows.map(r => Number(r['Overall Rating'])).filter(n => !isNaN(n));\nconst avg = ratings.length ? (ratings.reduce((a, b) => a + b, 0) / ratings.length).toFixed(2) : 'n/a';\nconst rowsText = 'Total responses: ' + rows.length + '\\nAverage overall rating: ' + avg + '\\n\\n' + lines.join('\\n');\nreturn [{ json: { rowsText, rowCount: rows.length, averageRating: avg } }];"
+      },
+      "id": "062eb9cf-59bf-4743-8c1d-306d346ebfa7",
+      "name": "Build rowsText",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        976,
+        112
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Analyze ONLY the real survey responses below (do not invent assumptions; if the data is small, say so explicitly):\n\n{{ $json.rowsText }}\n\nReturn a structured answer in Georgian:\n1. Key trends (with numeric summary where possible)\n2. Positives\n3. Identified problems\n4. Practical recommendations\n5. Short conclusion",
+        "messages": {
+          "messageValues": [
+            {
+              "message": "You are a careful survey analyst. Use only the provided data. Reply in Georgian."
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "id": "8b2ce64b-f086-4a95-ac79-0410c6b4dd38",
+      "name": "Analyze Responses",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        1200,
+        112
+      ]
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "id",
+          "value": "gpt-6.2-sol"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "id": "8bfaf642-bddb-4be0-a5ce-1a431fd810df",
+      "name": "OpenAI Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        1280,
+        336
+      ],
+      "credentials": {
+        "openAiApi": {
+          "id": null,
+          "name": "Gateway credits",
+          "__aiGatewayManaged": true
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "s1",
+              "name": "Generated At",
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
+            },
+            {
+              "id": "s2",
+              "name": "Responses Analyzed",
+              "value": "={{ $('Build rowsText').item.json.rowCount }}",
+              "type": "number"
+            },
+            {
+              "id": "s3",
+              "name": "AI Summary",
+              "value": "={{ $json.text }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "c624b6f8-1dc7-46eb-93aa-c4f298b71df2",
+      "name": "Prepare Summary Row",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1600,
+        224
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "14SIhIyKkTlbW6f7SK4ogcNzxnX95dLKrCd6Dzenf558",
+          "mode": "list",
+          "cachedResultName": "უსათაურო ელცხრილი",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/14SIhIyKkTlbW6f7SK4ogcNzxnX95dLKrCd6Dzenf558/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "AI Summaries"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "schema": []
+        },
+        "options": {}
+      },
+      "id": "61b8625e-3199-4c6c-a4ef-6b0448748c46",
+      "name": "Save AI Summary",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1824,
+        224
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "gyLbfqCsuEOVdgSE",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Remote Work Survey": {
+      "main": [
+        [
+          {
+            "node": "Prepare Row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Row": {
+      "main": [
+        [
+          {
+            "node": "Save Submission",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Submission": {
+      "main": [
+        [
+          {
+            "node": "Get All Responses",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get All Responses": {
+      "main": [
+        [
+          {
+            "node": "Build rowsText",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build rowsText": {
+      "main": [
+        [
+          {
+            "node": "Analyze Responses",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Analyze Responses": {
+      "main": [
+        [
+          {
+            "node": "Prepare Summary Row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Analyze Responses",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Summary Row": {
+      "main": [
+        [
+          {
+            "node": "Save AI Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "fe0ea347-6eca-4517-b876-06299936acef",
+  "meta": {
+    "instanceId": "c564536853fa69990707a33c0693794838e3d9b3c19ffe560a6c97499dbdf044"
+  },
+  "nodeGroups": [
+    {
+      "id": "e474fcbe-1734-4484-960e-952f31d0512f",
+      "name": "Save submission",
+      "nodeIds": [
+        "2e5fff97-7bee-49ef-b87e-73d12de7fc94",
+        "1cc8500e-56ed-4f6e-bf66-a0f9721d5803"
+      ],
+      "description": "Takes each form answer and stores it as a new row in the Responses sheet tab"
+    },
+    {
+      "id": "afcf1b20-d09e-4aff-bc4c-86a9d44683fb",
+      "name": "Store AI summary",
+      "nodeIds": [
+        "c624b6f8-1dc7-46eb-93aa-c4f298b71df2",
+        "61b8625e-3199-4c6c-a4ef-6b0448748c46"
+      ],
+      "description": "Saves the AI analysis with a timestamp in a separate AI Summaries sheet tab"
+    }
+  ],
+  "id": "bRvf2w0Z1hP2uGiL",
+  "tags": []
+}
